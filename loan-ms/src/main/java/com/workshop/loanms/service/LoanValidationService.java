@@ -25,7 +25,7 @@ public class LoanValidationService {
      * Validate request asynchronously (reactive).
      */
     public Mono<LoanValidationResult> validate(LoanValidationRequest req) {
-        return Mono.fromSupplier(() -> applyRules(req));
+        return Mono.just(req).map(this::applyRules);
     }
 
     private LoanValidationResult applyRules(LoanValidationRequest req) {
