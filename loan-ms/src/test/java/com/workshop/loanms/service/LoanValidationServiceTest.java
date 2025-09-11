@@ -55,6 +55,35 @@ class LoanValidationServiceTest {
                 })
                 .verifyComplete();
     }
+    @Test
+    @DisplayName("Debe marcar PLAZO_MAXIMO_SUPERADO si termMonths < 1")
+    void validate_termMonthsLessThan1_addsReason() {
+        LoanValidationRequest req = baseRequest();
+        req.setTermMonths(0);
+
+        StepVerifier.create(service.validate(req))
+                .assertNext(result -> {
+                    assertThat(result.getEligible()).isFalse();
+                    assertThat(result.getReasons()).contains(ReasonsEnum.PLAZO_MAXIMO_SUPERADO);
+                })
+                .verifyComplete();
+    }
+    @Test
+    @DisplayName("Debe ser elegible si la cuota es exactamente 40% del salario")
+    void validate_monthlyPaymentEquals40Percent_isValid() {
+        LoanValidationRequest req = baseRequest();
+        req.setMonthlySalary(2500d);   // 40% = 1000
+        req.setRequestedAmount(1000d);
+        req.setTermMonths(1);
+
+        StepVerifier.create(service.validate(req))
+                .assertNext(result -> {
+                    assertThat(result.getEligible()).isTrue();
+                    assertThat(result.getReasons()).isEmpty();
+                    assertThat(result.getMonthlyPayment()).isEqualTo(1000.00);
+                })
+                .verifyComplete();
+    }
 
     @Test
     @DisplayName("Debe marcar CAPACIDAD_INSUFICIENTE cuando 40% del salario < cuota")
@@ -74,6 +103,21 @@ class LoanValidationServiceTest {
                     assertThat(result.getReasons()).contains(ReasonsEnum.CAPACIDAD_INSUFICIENTE);
                     // Si fuera List<String>, usa:
                     // assertThat(result.getReasons()).contains("CAPACIDAD_INSUFICIENTE");
+                })
+                .verifyComplete();
+    }
+
+
+    @Test
+    @DisplayName("Debe marcar PLAZO_MAXIMO_SUPERADO si termMonths > 36")
+    void validate_termMonthsGreaterThan36_addsReason() {
+        LoanValidationRequest req = baseRequest();
+        req.setTermMonths(37);
+
+        StepVerifier.create(service.validate(req))
+                .assertNext(result -> {
+                    assertThat(result.getEligible()).isFalse();
+                    assertThat(result.getReasons()).contains(ReasonsEnum.PLAZO_MAXIMO_SUPERADO);
                 })
                 .verifyComplete();
     }
