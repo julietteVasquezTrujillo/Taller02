@@ -17,8 +17,8 @@ public class LoanMsApplication {
         SpringApplication.run(LoanMsApplication.class, args);
     }
 
-    @Bean
-    public Clock clock() {
-        return Clock.systemDefaultZone();
-    }
+//    @Bean
+//    public Clock clock() {
+//        return Clock.systemDefaultZone();
+//    }
 }
