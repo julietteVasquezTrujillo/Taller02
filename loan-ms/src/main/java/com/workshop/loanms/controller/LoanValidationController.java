@@ -1,5 +1,7 @@
 package com.workshop.loanms.controller;
 
-public class LoanValidationController{
+import com.workshop.loan.api.DefaultApiDelegate;
+
+public class LoanValidationController implements DefaultApiDelegate {
 
 }
