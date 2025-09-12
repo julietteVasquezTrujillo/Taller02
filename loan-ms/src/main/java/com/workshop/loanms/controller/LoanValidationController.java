@@ -21,13 +21,7 @@ public class LoanValidationController implements DefaultApiDelegate {
 
     @Override
     public Mono<ResponseEntity<LoanValidationResult>> validateLoan(
-            Mono<LoanValidationRequest> loanValidationRequest,
-            ServerWebExchange exchange) {
-
-        return loanValidationRequest
-                .flatMap(service::validate)     // Mono<LoanValidationResult>
-                .map(ResponseEntity::ok);       // 200 OK
+            Mono<LoanValidationRequest> body, ServerWebExchange ex) {
+        return body.flatMap(service::validate).map(ResponseEntity::ok);
     }
-
-
 }

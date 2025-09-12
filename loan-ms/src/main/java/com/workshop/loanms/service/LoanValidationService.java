@@ -15,6 +15,7 @@ import java.util.List;
 
 @Service
 public class LoanValidationService {
+
     private final Clock clock;
 
     public LoanValidationService(Clock clock) {
@@ -35,7 +36,7 @@ public class LoanValidationService {
         Double amount = req.getRequestedAmount();
         Integer months = req.getTermMonths();
 
-        // R4: datos válidos
+        // R4: datos validos, monthlySalary > 0, requestedAmount > 0
         if (salary == null || salary <= 0) {
             reasons.add(LoanValidationResult.ReasonsEnum.DATOS_INVALIDOS);
         }
@@ -45,7 +46,7 @@ public class LoanValidationService {
             }
         }
 
-        // R2: 1..36 meses
+        // R2: Plazo máximo y mínimo entre 1-36 meses
         if (months == null || months < 1 || months > 36) {
             reasons.add(LoanValidationResult.ReasonsEnum.PLAZO_MAXIMO_SUPERADO);
         }
@@ -57,7 +58,7 @@ public class LoanValidationService {
                     .divide(BigDecimal.valueOf(months), 2, RoundingMode.HALF_UP);
         }
 
-        // R3: cuota <= 40% del salario
+        // R3: Capacidad de pago, cuota <= 40% del salario
         if (salary != null && monthlyPayment.compareTo(BigDecimal.ZERO) > 0) {
             BigDecimal maxPayment = BigDecimal.valueOf(salary)
                     .multiply(new BigDecimal("0.40"))
@@ -84,5 +85,4 @@ public class LoanValidationService {
         out.setMonthlyPayment(monthlyPayment.setScale(2, RoundingMode.HALF_UP).doubleValue());
         return out;
     }
-
 }

@@ -127,6 +127,8 @@
                                 <delegatePattern>true</delegatePattern>
                                 <useTags>true</useTags>
                                 <hideGenerationTimestamp>true</hideGenerationTimestamp>
+                                <!--Agregando para no generar los bean-->
+                                <useBeanValidation>false</useBeanValidation>
                             </configOptions>
 
                             <generateApiTests>false</generateApiTests>
@@ -160,26 +162,26 @@
 
 
             <!-- Añadir la carpeta de generated-sources al classpath -->
-<!--            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.6.0</version>
-                <executions>
-                    <execution>
-                        <id>add-generated-sources</id>
-                        <phase>generate-sources</phase>
-                        <goals>
-                            <goal>add-source</goal>
-                        </goals>
-                        <configuration>
-                            <sources>
-                                <source>${generated.sources.dir}/src/main/java</source>
-                            </sources>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
--->
+            <!--            <plugin>
+                            <groupId>org.codehaus.mojo</groupId>
+                            <artifactId>build-helper-maven-plugin</artifactId>
+                            <version>3.6.0</version>
+                            <executions>
+                                <execution>
+                                    <id>add-generated-sources</id>
+                                    <phase>generate-sources</phase>
+                                    <goals>
+                                        <goal>add-source</goal>
+                                    </goals>
+                                    <configuration>
+                                        <sources>
+                                            <source>${generated.sources.dir}/src/main/java</source>
+                                        </sources>
+                                    </configuration>
+                                </execution>
+                            </executions>
+                        </plugin>
+            -->
             <!-- Compilación Java 17 -->
             <plugin>
                 <artifactId>maven-compiler-plugin</artifactId>
